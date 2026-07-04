@@ -1,0 +1,9 @@
+# Local-only override: host port 5432 is already used by another project's
+# Kubernetes (kind) cluster, so publish Postgres on 5433 instead.
+# The backend still reaches Postgres internally on 5432 via the Docker network.
+services:
+  db:
+    # !override replaces the ports list from compose.override.yml instead of
+    # appending to it (Compose merges list entries additively by default).
+    ports: !override
+      - "5433:5432"
